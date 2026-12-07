@@ -4,6 +4,9 @@
 # The CloudNotes application VM (a Compute Engine instance in the real world).
 # It is placed in the app subnet and runs as the application service account,
 # both of which arrive as inputs from other modules via the root.
+#
+# No defaults: this module is generic. Every value is supplied by the root
+# (infra/variables.tf), so the same module can serve any environment.
 # ---------------------------------------------------------------------------
 
 variable "project" {
@@ -19,19 +22,16 @@ variable "zone" {
 variable "machine_type" {
   description = "Machine type for the app VM."
   type        = string
-  default     = "e2-medium"
 }
 
 variable "image" {
   description = "Boot image for the VM."
   type        = string
-  default     = "ubuntu-os-cloud/ubuntu-2204-lts"
 }
 
 variable "instance_name" {
   description = "Name of the application instance."
   type        = string
-  default     = "cloudnotes-app"
 }
 
 # --- Wired in from the network module --------------------------------------
@@ -55,5 +55,4 @@ variable "assets_bucket_name" {
 variable "app_port" {
   description = "Port the app serves on."
   type        = number
-  default     = 5000
 }

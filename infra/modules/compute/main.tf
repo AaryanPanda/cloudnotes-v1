@@ -25,7 +25,7 @@ resource "null_resource" "app_instance" {
     image           = var.image
     subnet_id       = var.subnet_id             # from module.network
     service_account = var.service_account_email # from module.iam
-    assets_bucket   = var.assets_bucket_name     # from module.storage
+    assets_bucket   = var.assets_bucket_name    # from module.storage
     external_ip     = null_resource.app_ip.id
     app_port        = var.app_port
     # Startup brings the app up under systemd (supervisord's GCE equivalent).

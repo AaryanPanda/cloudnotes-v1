@@ -3,6 +3,9 @@
 #
 # A Cloud Storage bucket for CloudNotes assets and user uploads (the cloud
 # home of the local uploads/ directory).
+#
+# No defaults: this module is generic. Every value is supplied by the root
+# (infra/variables.tf), so the same module can serve any environment.
 # ---------------------------------------------------------------------------
 
 variable "project" {
@@ -23,11 +26,9 @@ variable "bucket_name" {
 variable "storage_class" {
   description = "Storage class for the bucket."
   type        = string
-  default     = "STANDARD"
 }
 
 variable "versioning_enabled" {
   description = "Whether object versioning is enabled."
   type        = bool
-  default     = true
 }

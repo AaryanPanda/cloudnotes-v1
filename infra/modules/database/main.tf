@@ -9,14 +9,14 @@
 # --- The managed database instance (private IP only) -----------------------
 resource "null_resource" "db_instance" {
   triggers = {
-    name              = var.db_instance_name
-    project           = var.project
-    region            = var.region
-    database_version  = var.db_version
-    tier              = var.db_tier
-    ipv4_enabled      = "false"             # no public IP
-    private_network   = var.private_subnet_id # from module.network
-    backups_enabled   = "true"
+    name             = var.db_instance_name
+    project          = var.project
+    region           = var.region
+    database_version = var.db_version
+    tier             = var.db_tier
+    ipv4_enabled     = "false"               # no public IP
+    private_network  = var.private_subnet_id # from module.network
+    backups_enabled  = "true"
   }
 }
 

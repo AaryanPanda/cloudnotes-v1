@@ -14,7 +14,7 @@ resource "null_resource" "assets_bucket" {
     location                    = var.region
     storage_class               = var.storage_class
     versioning                  = tostring(var.versioning_enabled)
-    uniform_bucket_level_access = "true"   # IAM-only access, no legacy ACLs
+    uniform_bucket_level_access = "true" # IAM-only access, no legacy ACLs
     public_access_prevention    = "enforced"
   }
 }

@@ -34,9 +34,11 @@ module "network" {
 module "storage" {
   source = "./modules/storage"
 
-  project     = var.project
-  region      = var.region
-  bucket_name = var.assets_bucket_name
+  project            = var.project
+  region             = var.region
+  bucket_name        = var.assets_bucket_name
+  storage_class      = var.storage_class
+  versioning_enabled = var.versioning_enabled
 }
 
 # --- Layer 3: IAM ----------------------------------------------------------
@@ -46,6 +48,8 @@ module "iam" {
   source = "./modules/iam"
 
   project            = var.project
+  sa_account_id      = var.sa_account_id
+  sa_display_name    = var.sa_display_name
   assets_bucket_name = module.storage.bucket_name # outputs -> inputs
 }
 
@@ -59,6 +63,9 @@ module "database" {
   region            = var.region
   db_instance_name  = var.db_instance_name
   db_tier           = var.db_tier
+  db_version        = var.db_version
+  db_name           = var.db_name
+  db_user           = var.db_user
   private_subnet_id = module.network.db_subnet_id # outputs -> inputs
 }
 
@@ -73,9 +80,10 @@ module "compute" {
   project               = var.project
   zone                  = var.zone
   machine_type          = var.machine_type
+  image                 = var.image
   instance_name         = var.instance_name
   app_port              = var.app_port
-  subnet_id             = module.network.app_subnet_id  # outputs -> inputs
-  service_account_email = module.iam.app_sa_email        # outputs -> inputs
-  assets_bucket_name    = module.storage.bucket_name      # outputs -> inputs
+  subnet_id             = module.network.app_subnet_id # outputs -> inputs
+  service_account_email = module.iam.app_sa_email      # outputs -> inputs
+  assets_bucket_name    = module.storage.bucket_name   # outputs -> inputs
 }

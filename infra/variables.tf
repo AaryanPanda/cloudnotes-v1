@@ -87,3 +87,52 @@ variable "app_port" {
   type        = number
   default     = 5000
 }
+
+# --- Values moved up from module defaults (modules are now fully generic) ---
+variable "image" {
+  description = "Boot image for the app VM."
+  type        = string
+  default     = "ubuntu-os-cloud/ubuntu-2204-lts"
+}
+
+variable "db_name" {
+  description = "Name of the application database."
+  type        = string
+  default     = "cloudnotes"
+}
+
+variable "db_user" {
+  description = "Application database user."
+  type        = string
+  default     = "cloudnotes_app"
+}
+
+variable "db_version" {
+  description = "Database engine version."
+  type        = string
+  default     = "POSTGRES_15"
+}
+
+variable "sa_account_id" {
+  description = "Account ID (local part) of the application service account."
+  type        = string
+  default     = "cloudnotes-app-sa"
+}
+
+variable "sa_display_name" {
+  description = "Human-readable name of the application service account."
+  type        = string
+  default     = "CloudNotes Application Service Account"
+}
+
+variable "storage_class" {
+  description = "Storage class of the assets bucket."
+  type        = string
+  default     = "STANDARD"
+}
+
+variable "versioning_enabled" {
+  description = "Whether object versioning is enabled on the assets bucket."
+  type        = bool
+  default     = true
+}

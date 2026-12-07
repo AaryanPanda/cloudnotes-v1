@@ -41,6 +41,14 @@ module.network.app_subnet_id   ─> module.compute.subnet_id
 module.iam.app_sa_email        ─> module.compute.service_account_email
 ```
 
+## Generic modules, environment values at the root
+
+The modules declare **no defaults**: every input (names, sizes, image, DB
+engine/name/user, service-account ID, storage class, versioning) is passed in
+from `infra/variables.tf`. Environment-specific values live only at the root
+(and in `terraform.tfvars`), so the same modules can be reused for dev,
+staging or prod unchanged.
+
 ## Zero-cost validation
 
 Everything is modeled with the `null` provider, so the design validates and
@@ -53,6 +61,7 @@ blueprint of the real system.
 
 ```bash
 cd infra
+terraform fmt -check -recursive   # formatting is canonical
 terraform init       # links the five modules + installs the null provider
 terraform validate   # => "Success! The configuration is valid."
 terraform plan       # the complete system, grouped by module.NAME.*, all "to add"
